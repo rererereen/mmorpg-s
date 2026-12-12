@@ -1,0 +1,27 @@
+name: Build Resonansi
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ekstrak zip
+        run: unzip -o resonansi-source.zip -d proj
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: |
+            21
+            25
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.9.1'
+      - name: Build
+        working-directory: proj
+        run: gradle build --no-configuration-cache
+      - uses: actions/upload-artifact@v4
+        with:
+          name: resonansi-jar
+          path: proj/build/libs/*.jar
